@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Pauline",
-  "version": "1.5",
+  "version": "1.6",
   "description": "Extension de consultation des contacts ministeriels.",
   "applications": {
     "gecko": {
@@ -19,15 +19,23 @@
   "experiment_apis": {
     "domapi": {
       "schema": "./api/domapi/schema.json",
-      "parent" : {
-          "scopes": ["addon_parent"],
-          "paths": [["domapi"]],
-          "script": "./api/domapi/implementation.js"
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "domapi"
+          ]
+        ],
+        "script": "./api/domapi/implementation.js"
       }
     }
   },
   "background": {
-    "scripts": ["background.js"],
+    "scripts": [
+      "background.js"
+    ],
     "persistent": true
   },
   "permissions": [

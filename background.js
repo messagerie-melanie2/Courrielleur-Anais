@@ -1,5 +1,5 @@
 //var paulineUrl = "https://annuaire-preprod.e2.rie.gouv.fr/";
-var paulineUrl = "https://annuaire-preprod.e2.rie.gouv.fr?courrielleur=true"
+var paulineUrl = "https://annuaire.e2.rie.gouv.fr?courrielleur=true"
 
 // Helper pour créer un espace ou mettre à jour ses propriétés s'il existe déjà
 async function registerOrUpdateSpace(name, url, buttonProperties) {

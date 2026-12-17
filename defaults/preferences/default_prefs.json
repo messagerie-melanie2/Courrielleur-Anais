@@ -1,5 +1,5 @@
 {
-    "pauline.serverUrl": "https://annuaire-preprod.e2.rie.gouv.fr/",
+    "pauline.serverUrl": "https://annuaire.e2.rie.gouv.fr/",
     "pauline.log": true,
     "pauline.searchHistory": ""
 }

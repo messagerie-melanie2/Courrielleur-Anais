@@ -1,15 +1,14 @@
-const paulineUrl = 'https://annuaire-preprod.e2.rie.gouv.fr/';
+const paulineUrl = 'https://annuaire.e2.rie.gouv.fr/';
 
 // Sets iframe url for Pauline
-function updateIframeSrc()
-{
+function updateIframeSrc() {
   let cacheBustedUrl = paulineUrl + '?nocache=' + new Date().getTime();
   let defaultPauline = cacheBustedUrl;
-  let composePauline = cacheBustedUrl+"&source=courrielleur";
+  let composePauline = cacheBustedUrl + "&source=courrielleur";
 
   // checking for parameter "compose=true"
   let compose = getQueryParam("compose") === "true";
-  console.log("Compose is: "+compose);
+  console.log("Compose is: " + compose);
 
   // Setting iframe url
   document.getElementById("pauline-iframe").src = compose ? composePauline : defaultPauline;
@@ -23,13 +22,12 @@ function getQueryParam(param) {
 }
 
 // Listen for messages from the iframe
-window.addEventListener('message', async function(event) {
-    handlePaulineMessage(event);
+window.addEventListener('message', async function (event) {
+  handlePaulineMessage(event);
 });
 
 // Handle message from external Pauline website
-async function handlePaulineMessage(event)
-{
+async function handlePaulineMessage(event) {
   console.log("Recieved message");
   // Ensure the message is from the correct origin
   /*if (event.origin !== paulineUrl) {
@@ -39,13 +37,12 @@ async function handlePaulineMessage(event)
 
   // Check the action and perform the desired script
   if (event.data.action === 'addRecipient') {
-      console.log("addRecipient");
-      showNotification("Ajout de destinataire", event.data.data);
-      await addTextToRecipientField(event.data.data);
-      return;
+    console.log("addRecipient");
+    showNotification("Ajout de destinataire", event.data.data);
+    await addTextToRecipientField(event.data.data);
+    return;
   }
 }
 
-document.addEventListener("DOMContentLoaded", async () =>
-{
+document.addEventListener("DOMContentLoaded", async () => {
 });
